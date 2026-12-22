@@ -7,6 +7,7 @@
 #include "clock.h"
 #include "oei.h"
 #include "board.h"
+#include "mem_cfg.h"
 #include "fsl_lpuart.h"
 #include "fsl_ccm.h"
 #include "fsl_clock.h"
@@ -92,4 +93,7 @@ void BOARD_InitHardware(void)
     BOARD_InitPins();
     BOARD_InitDebugConsole();
 #endif
+
+    /* Pick the DDR configuration from the MEM_CONFIG straps. */
+    BOARD_SelectDdrTiming();
 }
